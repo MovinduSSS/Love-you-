@@ -1,292 +1,201 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#22040d">
+<meta name="description" content="A little animated love letter.">
+<title>For You ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&family=Noto+Serif+Sinhala:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#22040d;--paper:#f6e8d6;--ink:#4a3338;--pink:#d81e5b;--title:#f7b2ad;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;padding:calc(12px + var(--safe-t)) 12px calc(24px + var(--safe-b));background:radial-gradient(circle at 50% 30%,#4a0b1d,var(--bg) 70%);color:var(--paper);font:500 clamp(17px,4vw,20px)/1.5 "Cormorant Garamond",Georgia,serif;display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent}
+h1{font:400 clamp(42px,11vw,58px)/1.15 "Pinyon Script",cursive;color:var(--title);margin:8px 0 0;text-align:center;text-shadow:0 0 14px #ff5c8a66}
+#hint{font-style:italic;font-size:clamp(18px,4vw,22px);margin:5px 8px 0;text-align:center;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+#wrap{width:min(92vw,430px);margin-top:14px;position:relative;z-index:2;padding-bottom:12px}
+.rod{height:19px;border-radius:11px;background:linear-gradient(#fff3d8,#e2c49a 55%,#a98760);box-shadow:0 6px 14px #0008,inset 0 1px 0 #fff8}
+#paper{height:0;overflow:hidden;margin:0 8px;background:var(--paper);color:var(--ink);border-radius:2px;transition:height 1.25s cubic-bezier(.4,0,.2,1);box-shadow:0 10px 25px #0005}
+#letter{font-family:"Noto Serif Sinhala",serif;font-size:clamp(14px,3.8vw,16px);line-height:1.9;text-align:center;padding:18px 13px 24px;overflow-wrap:anywhere}
+#letter h2{font-size:clamp(17px,4.4vw,20px);line-height:1.7;color:var(--pink);margin:0 0 12px;font-weight:600}
+#letter p{margin:12px 0;white-space:pre-line}
+#sign{font-size:clamp(23px,6vw,29px);color:var(--pink);margin-top:12px}
+.typing:after{content:"❤";margin-left:3px;color:var(--pink);animation:beat .65s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+#stage{position:relative;height:230px;transition:height .4s}
+#stage svg{position:absolute;left:0;top:-52px;width:100%;height:290px;overflow:visible;touch-action:none}
+#thread{fill:none;stroke:var(--pink);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 4px #ff3d7a)}
+#hit{fill:none;stroke:transparent;stroke-width:48;stroke-linecap:round;pointer-events:stroke;cursor:grab}
+#knot{fill:var(--pink);filter:drop-shadow(0 0 5px #ff3d7a)}
+.open #stage{height:0}
+.open #stage svg{opacity:0;pointer-events:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.btn{display:none;margin:15px auto 0;padding:10px 23px;border:1px solid var(--title);color:var(--title);border-radius:30px;font-size:16px}
+.btn.show{display:block}
+#ask{display:none;text-align:center;font-family:"Noto Serif Sinhala",serif;font-size:clamp(16px,4vw,19px);margin-top:15px}
+#ask.show{display:block;animation:rise .7s both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+#ask p{margin:8px 0 12px}
+#ask button{margin:5px;padding:9px 22px;border-radius:28px;border:1px solid var(--title);color:var(--title);font-family:inherit}
+#yes{background:var(--pink)!important;color:white!important;border-color:var(--pink)!important}
+#response{min-height:30px;color:var(--title);font-size:16px}
+#envelope{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#4a0b1d,var(--bg) 70%);border:0;width:100%;height:100%;transition:opacity .7s,visibility .7s}
+#envelope.hide{opacity:0;visibility:hidden;pointer-events:none}
+.env{position:relative;width:min(76vw,270px);aspect-ratio:260/170;background:var(--paper);border-radius:6px;box-shadow:0 18px 40px #0007;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
+.env:before{content:"";position:absolute;inset:0 0 auto;height:60%;background:linear-gradient(#f0d9bd,#e3c4a0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+.env:after{content:"❤";position:absolute;inset:39% 0 auto;text-align:center;color:var(--pink);font-size:45px;animation:beat 1.2s infinite}
+#envelope.opened .env:before{transform:rotateX(178deg)}
+#envelope.opened .env:after{opacity:0}
+#envelope span{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--title);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.particle{position:fixed;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(110vh) translateX(var(--drift)) rotate(500deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<h1>For You ❤️</h1>
+<p id="hint">Pull the red thread</p>
+
+<main id="wrap">
+  <div class="rod"></div>
+  <section id="paper" aria-live="polite">
+    <div id="letter">
+      <h2></h2><p></p><p></p><p></p><p id="sign"></p>
+    </div>
+  </section>
+  <div class="rod"></div>
+  <div id="stage">
+    <svg viewBox="0 0 400 290" role="button" tabindex="0" aria-label="Tap or pull the red thread to open the letter">
+      <path id="thread" d="M200 60 C190 110 190 130 250 185"/>
+      <path id="hit" d="M200 60 C190 110 190 130 250 185"/>
+      <path d="M182 55q18-16 34 0t-30 14q-14-10 14-14t22 16" fill="none" stroke="#d81e5b" stroke-width="2.5"/>
+      <circle id="knot" cx="250" cy="185" r="11"/>
+    </svg>
+  </div>
+  <button id="again" class="btn">Read it again ↻</button>
+  <div id="ask">
+    <p id="question">ඔයා මට ආදරෙයිද? 🥺</p>
+    <button id="yes">ඔව් ❤️</button>
+    <button id="no">නෑ</button>
+    <p id="response" aria-live="polite"></p>
+  </div>
+</main>
+
+<button id="envelope" aria-label="Tap to open the envelope">
+  <i class="env"></i><span>Tap to open</span>
+</button>
+
+<script>
 (() => {
-  'use strict';
-
-  const $  = id => document.getElementById(id);
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------------- content ---------------- */
-  const text = [
-    "මගේ ප්‍රියතම පණ වෙත,",
-    "ඔයා දන්නවද, මේ මුළු ලෝකෙම මට වටිනම කෙනා ඔයා..\nජීවිතේ කොච්චර ප්‍රශ්න ආවත්,\nඔයා වෙනස් වෙන්නේ නැතුව මගේ අත අල්ලගෙන ඉන්නවා..\nමං වෙනුවෙන් ඔයා දරාගන්න හැම දේම මට තේරෙනවා..",
-    "ඔයා දෙන මේ ආදරේට\nආපහු දෙන්න මට තියෙන ලොකුම දේ මගේ ආදරේමයි..\nමං ගැන තියෙන විශ්වාසය කවදාවත් අතාරින්න එපා.\nඅපි දෙන්නා හිතේ හැටියට සතුටින් ඉන්න දවස එනකන් විතරක් නෙවෙයි,\nජීවිතේ අන්තිම හුස්ම වෙනකන්ම\nඔයාව මගේ පණ වගේ ආදරෙන් පරිස්සම් කරනවා..\nඒක මගේ පොරොන්දුවක්,\nමං ඒක ඉෂ්ට කරනවාමයි..",
-    "මගේ හැම දේකදිම ළඟින් ඉන්න ඔයාට,\nමං හිතාගන්න බැරි තරම් ආදරෙයි...!",
-    "🥺❤️"
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const parts = [
+    {tag:"h2", text:"මගේ ප්‍රියතම පණ වෙත,"},
+    {tag:"p", text:"ඔයා දන්නවද, මේ මුළු ලෝකෙම මට වටිනම කෙනා ඔයා..\nජීවිතේ කොච්චර ප්‍රශ්න ආවත්,\nඔයා වෙනස් වෙන්නේ නැතුව මගේ අත අල්ලගෙන ඉන්නවා..\nමං වෙනුවෙන් ඔයා දරාගන්න හැම දේම මට තේරෙනවා.."},
+    {tag:"p", text:"ඔයා දෙන මේ ආදරේට\nආපහු දෙන්න මට තියෙන ලොකුම දේ මගේ ආදරේමයි..\nමං ගැන තියෙන විශ්වාසය කවදාවත් අතාරින්න එපා.\nඅපි දෙන්නා හිතේ හැටියට සතුටින් ඉන්න දවස එනකන් විතරක් නෙවෙයි,\nජීවිතේ අන්තිම හුස්ම වෙනකන්ම\nඔයාව මගේ පණ වගේ ආදරෙන් පරිස්සම් කරනවා..\nඒක මගේ පොරොන්දුවක්,\nමං ඒක ඉෂ්ට කරනවාමයි.."},
+    {tag:"p", text:"මගේ හැම දේකදිම ළඟින් ඉන්න ඔයාට,\nමං හිතාගන්න බැරි තරම් ආදරෙයි...!"},
+    {tag:"p", text:"🥺❤️"}
   ];
-
-  /* ---------------- refs ---------------- */
-  const wrap  = $('wrap'),  paper = $('paper'), hint = $('hint');
-  const again = $('again'), ask   = $('ask'),   q    = $('q');
-  const yes   = $('yes'),   no    = $('no');
-  const svg   = document.querySelector('svg');
-  const grab  = $('grab'),  t = $('t'), hitp = $('hitp'), k = $('k'), hitc = $('hitc');
-  const env   = $('env');
-  const els   = [...document.querySelectorAll('#letter > *')];
-
-  /* ---------------- state ---------------- */
-  let x = 250, y = 190;
-  let start = null, opened = false;
-  let dragging = false, typing = false, skip = false, dodges = 0;
-
-  /* ---------------- helpers ---------------- */
-  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-
-  const seg = (() => {
-    try {
-      const s = new Intl.Segmenter('si', { granularity: 'grapheme' });
-      return str => Array.from(s.segment(str), o => o.segment);
-    } catch {
-      return str => Array.from(str);
+  const paper=$("paper"), letter=$("letter"), envelope=$("envelope"), hint=$("hint");
+  const stage=$("stage"), thread=$("thread"), hit=$("hit"), knot=$("knot");
+  const again=$("again"), ask=$("ask"), response=$("response");
+  let opened=false, busy=false, pointerDown=false, startY=0, runId=0;
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  function graphemes(s){
+    if(window.Intl && Intl.Segmenter){
+      return Array.from(new Intl.Segmenter("si",{granularity:"grapheme"}).segment(s),x=>x.segment);
     }
-  })();
-
-  const pt = typeof DOMPoint !== 'undefined' ? new DOMPoint() : svg.createSVGPoint();
-
-  function toSvg(e) {
-    pt.x = e.clientX;
-    pt.y = e.clientY;
-    const m = svg.getScreenCTM();
-    if (!m) return { x, y };
-    const p = pt.matrixTransform(m.inverse());
-    return { x: p.x, y: p.y };
+    return Array.from(s);
   }
-
-  /* ---------------- thread drawing ---------------- */
-  function draw() {
-    const cx = 190 + (x - 250) * 0.25;
-    const cy = 120 + (y - 190) * 0.25;
-    const d = `M200 68C${cx} ${cy} ${cx} ${cy} ${x} ${y}`;
-    t.setAttribute('d', d);
-    hitp.setAttribute('d', d);
-    k.setAttribute('cx', x);
-    k.setAttribute('cy', y);
-    hitc.setAttribute('cx', x);
-    hitc.setAttribute('cy', y);
-  }
-  draw();
-
-  /* ---------------- dragging ---------------- */
-  function onDown(e) {
-    if (opened || dragging) return;
-    e.preventDefault();
-    const p = toSvg(e);
-    start = { x: p.x, y: p.y, ox: x, oy: y };
-    dragging = true;
-    grab.classList.add('grabbing');
-    addEventListener('pointermove', onMove, { passive: false });
-    addEventListener('pointerup', onUp);
-    addEventListener('pointercancel', onUp);
-  }
-
-  function onMove(e) {
-    if (!dragging) return;
-    e.preventDefault();
-    const p = toSvg(e);
-    x = clamp(start.ox + (p.x - start.x), 110, 380);
-    y = clamp(start.oy + (p.y - start.y), 80, 300);
-    draw();
-    if (Math.hypot(x - 250, y - 190) > 115) openLetter();
-  }
-
-  function onUp() {
-    if (!dragging) return;
-    dragging = false;
-    grab.classList.remove('grabbing');
-    removeEventListener('pointermove', onMove);
-    removeEventListener('pointerup', onUp);
-    removeEventListener('pointercancel', onUp);
-    if (!opened) springBack();
-  }
-
-  function springBack() {
-    const sx = x, sy = y;
-    if (sx === 250 && sy === 190) return;
-    const t0 = performance.now();
-    const dur = calm ? 0 : 320;
-    function step(now) {
-      const kk = dur ? Math.min(1, (now - t0) / dur) : 1;
-      const e = 1 - Math.pow(1 - kk, 3);
-      x = sx + (250 - sx) * e;
-      y = sy + (190 - sy) * e;
-      draw();
-      if (kk < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  grab.addEventListener('pointerdown', onDown);
-  svg.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }
-  });
-
-  /* ---------------- open letter ---------------- */
-  async function openLetter() {
-    if (opened) return;
-    opened = true;
-    dragging = false;
-    grab.classList.remove('grabbing');
-    removeEventListener('pointermove', onMove);
-    removeEventListener('pointerup', onUp);
-    removeEventListener('pointercancel', onUp);
-
-    hint.style.opacity = '0';
-
-    // measure the full letter height, then clear
-    els.forEach((el, i) => el.textContent = text[i]);
-    const h = paper.scrollHeight;
-    els.forEach(el => el.textContent = '');
-
-    wrap.classList.add('open');
-    paper.style.height = h + 'px';
-
-    await wait(calm ? 0 : 950);
-    await typeAll();
-
-    wrap.classList.add('done');
-    ask.classList.add('show');
-    again.classList.add('show');
-
-    if (!calm) rain();
-  }
-
-  /* ---------------- typing ---------------- */
-  const PAUSE = { '.': 200, '!': 200, '?': 200, '…': 200, ',': 90, '\n': 70 };
-
-  async function typeAll() {
-    if (calm) { els.forEach((el, i) => el.textContent = text[i]); return; }
-    typing = true;
-    for (let i = 0; i < els.length; i++) {
-      const el = els[i], str = text[i];
-      if (skip) { el.textContent = str; continue; }
-      el.classList.add('typing');
-      el.textContent = '';
-      const chars = seg(str);
-      for (let j = 0; j < chars.length; j++) {
-        if (skip) { el.textContent = str; break; }
-        const c = chars[j];
-        el.textContent += c;
-        await wait(16 + (PAUSE[c] || 0));
-      }
-      el.classList.remove('typing');
-    }
-    typing = false;
-  }
-
-  addEventListener('pointerdown', () => { if (typing) skip = true; }, true);
-
-  /* ---------------- question ---------------- */
-  const noMsgs = ['නෑ', 'ඇත්තටම?', 'හිතන්න ආයෙත්', 'පොඩ්ඩක් හිතන්න 🥺', 'අනේ... 🥺'];
-
-  function dodge(e) {
-    if (e) e.preventDefault();
-    if (dodges >= 6) {
-      no.style.opacity = '0';
-      no.style.pointerEvents = 'none';
-      q.textContent = 'අනේ... 🥺';
-      return;
-    }
-    dodges++;
-    const dx = (Math.random() - 0.5) * 140;
-    const dy = (Math.random() - 0.5) * 80;
-    no.style.transform = `translate(${dx}px, ${dy}px)`;
-    no.textContent = noMsgs[Math.min(dodges, noMsgs.length - 1)];
-  }
-
-  no.addEventListener('pointerenter', dodge);
-  no.addEventListener('click', dodge);
-
-  yes.addEventListener('click', () => {
-    ask.innerHTML = '<p>❤️ මම දැනගෙන හිටියා ❤️</p>';
-    if (!calm) burst();
-  });
-
-  again.addEventListener('click', () => location.reload());
-
-  /* ---------------- particles ---------------- */
-  function petal(emoji) {
-    const el = document.createElement('div');
-    el.className = emoji ? 'fx' : 'fx petal';
-    if (emoji) el.textContent = emoji;
-    el.style.left = (Math.random() * innerWidth) + 'px';
-    el.style.top = '0px';
-    el.style.setProperty('--a', '-40px');
-    el.style.setProperty('--b', (innerHeight + 60) + 'px');
-    el.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
-    el.style.animationDuration = (Math.random() * 3 + 4.5) + 's';
-    document.body.appendChild(el);
-    el.addEventListener('animationend', () => el.remove());
-  }
-
-  function rain() {
-    for (let i = 0; i < 14; i++) setTimeout(() => petal(), i * 220);
-  }
-
-  function burst() {
-    for (let i = 0; i < 36; i++) {
-      setTimeout(() => {
-        if (i % 3 === 0) {
-          const el = document.createElement('div');
-          el.className = 'fx';
-          el.textContent = '❤️';
-          el.style.fontSize = (Math.random() * 14 + 14) + 'px';
-          el.style.left = (Math.random() * innerWidth) + 'px';
-          el.style.top = '0px';
-          el.style.setProperty('--a', '-40px');
-          el.style.setProperty('--b', (innerHeight + 60) + 'px');
-          el.style.setProperty('--r', (Math.random() * 360 - 180) + 'deg');
-          el.style.animationDuration = (Math.random() * 3 + 4) + 's';
-          document.body.appendChild(el);
-          el.addEventListener('animationend', () => el.remove());
-        } else {
-          petal();
-        }
-      }, i * 70);
-    }
-  }
-
-  function stars() {
-    if (calm) return;
-    for (let i = 0; i < 36; i++) {
-      const el = document.createElement('div');
-      el.className = 'star';
-      el.style.left = (Math.random() * innerWidth) + 'px';
-      el.style.top = (Math.random() * innerHeight) + 'px';
-      el.style.animationDelay = (Math.random() * 2.4) + 's';
-      el.style.animationDuration = (Math.random() * 1.6 + 1.8) + 's';
+  function makeParticles(){
+    if(reduce)return;
+    for(let i=0;i<18;i++){
+      const el=document.createElement("span");
+      el.className="particle";
+      el.textContent=["♥","✦","✧","🌸"][Math.floor(Math.random()*4)];
+      el.style.left=Math.random()*100+"vw";
+      el.style.top=(-10-Math.random()*30)+"px";
+      el.style.fontSize=(12+Math.random()*13)+"px";
+      el.style.animationDuration=(5+Math.random()*6)+"s";
+      el.style.setProperty("--drift",(Math.random()*100-50)+"px");
       document.body.appendChild(el);
+      setTimeout(()=>el.remove(),12000);
     }
   }
-  stars();
-
-  /* ---------------- envelope ---------------- */
-  env.addEventListener('click', () => env.classList.add('go'));
-})();ෙනවා..",
-    "ඔයා දෙන මේ ආදරේට\nආපහු දෙන්න මට තියෙන ලොකුම දේ මගේ ආදරේමයි..\nමං ගැන තියෙන විශ්වාසය කවදාවත් අතාරින්න එපා.\nඅපි දෙන්නා හිතේ හැටියට සතුටින් ඉන්න දවස එනකන් විතරක් නෙවෙයි,\nජීවිතේ අන්තිම හුස්ම වෙනකන්ම\nඔයාව මගේ පණ වගේ ආදරෙන් පරිස්සම් කරනවා..\nඒක මගේ පොරොන්දුවක්,\nමං ඒක ඉෂ්ට කරනවාමයි..",
-    "මගේ හැම දේකදිම ළඟින් ඉන්න ඔයාට,\nමං හිතාගන්න බැරි තරම් ආදරෙයි...!",
-    "🥺❤️"
-  ];
-
-  /* ---------------- refs ---------------- */
-  const wrap  = $('wrap'),  paper = $('paper'), hint = $('hint');
-  const again = $('again'), ask   = $('ask'),   q    = $('q');
-  const yes   = $('yes'),   no    = $('no');
-  const svg   = document.querySelector('svg');
-  const grab  = $('grab'),  t = $('t'), hitp = $('hitp'), k = $('k'), hitc = $('hitc');
-  const env   = $('env');
-  const els   = [...document.querySelectorAll('#letter > *')];
-  const qText = q.textContent;
-
-  /* ---------------- state ---------------- */
-  let x = 250, y = 190;
-  let start = null, opened = false, run = 0;
-  let dragging = false, typing = false, skip = false, dodges = 0;
-
-  /* grapheme segmentation (Sinhala-safe) */
-  const seg = (() => {
-    try {
-      const s = new Intl.Segmenter('si', { granularity: 'grapheme' });
-      return str => Array.from(s.segment(str), o => o.segment);
-    } catch {
+  async function typeText(el,text,id){
+    el.classList.add("typing");
+    const chars=graphemes(text);
+    for(let i=0;i<chars.length;i++){
+      if(id!==runId)return;
+      el.textContent+=chars[i];
+      if(!reduce) await wait(22);
+    }
+    el.classList.remove("typing");
+  }
+  async function openLetter(){
+    if(opened||busy)return;
+    opened=true;busy=true;runId++;
+    const id=runId;
+    $("envelope").classList.add("opened");
+    await wait(450);
+    envelope.classList.add("hide");
+    document.body.classList.add("open");
+    hint.textContent="Your letter is opening…";
+    const els=Array.from(letter.children);
+    els.forEach(el=>el.textContent="");
+    const totalHeight=Math.min(letter.scrollHeight+30,2600);
+    paper.style.height=totalHeight+"px";
+    await wait(900);
+    for(let i=0;i<parts.length;i++){
+      if(id!==runId)return;
+      await typeText(els[i],parts[i].text,id);
+      await wait(180);
+    }
+    letter.classList.add("done");
+    hint.textContent="A little message, just for you ❤️";
+    again.classList.add("show");
+    ask.classList.add("show");
+    busy=false;
+    makeParticles();
+  }
+  function reset(){
+    runId++;opened=false;busy=false;
+    document.body.classList.remove("open");
+    paper.style.height="0px";
+    letter.classList.remove("done");
+    Array.from(letter.children).forEach(el=>{el.textContent="";el.classList.remove("typing")});
+    again.classList.remove("show");ask.classList.remove("show");
+    response.textContent="";
+    hint.textContent="Pull the red thread";
+    envelope.classList.remove("hide","opened");
+    knot.setAttribute("cx","250");knot.setAttribute("cy","185");
+    thread.setAttribute("d","M200 60 C190 110 190 130 250 185");
+    hit.setAttribute("d","M200 60 C190 110 190 130 250 185");
+  }
+  function pull(){
+    if(opened||busy)return;
+    openLetter();
+  }
+  hit.addEventListener("pointerdown",e=>{pointerDown=true;startY=e.clientY;hit.setPointerCapture?.(e.pointerId);});
+  hit.addEventListener("pointerup",e=>{if(!pointerDown)return;pointerDown=false;if(Math.abs(e.clientY-startY)>8||e.pointerType==="touch"||e.pointerType==="pen"||e.pointerType==="mouse")pull();});
+  hit.addEventListener("click",pull);
+  $("stage").querySelector("svg").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pull();}});
+  envelope.addEventListener("click",openLetter);
+  again.addEventListener("click",reset);
+  $("yes").addEventListener("click",()=>{response.textContent="මමත් ඔයාට ගොඩක් ආදරෙයි! ❤️";makeParticles();});
+  $("no").addEventListener("click",()=>{response.textContent="හිතලා බලන්නකෝ… 🥺❤️";});
+  setInterval(makeParticles,9000);
+})();
+</script>
+</body>
+</html>
       return str => Array.from(str);
     }
   })();
