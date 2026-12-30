@@ -91,7 +91,7 @@ html:not(.js) #envelope,html:not(.js) #stage,html:not(.js) #hint,html:not(.js) .
   <section id="paper" aria-live="polite">
     <i class="stitch l"></i><i class="stitch r"></i><i class="stitch t"></i><i id="needle"></i>
     <div id="letter">
-      <h2>මගේ ආදරණීය මැණිකට. ❤️🥺</h2><p>මම ඔයාට කොච්චර ආදරේද කියලා වචනවලින් කියන්න මට තේරෙන්නේ නෑ. ඔයා මගේ ජීවිතේට ආපු දවසේ ඉඳන් මගේ ලෝකය තවත් ලස්සන වුණා. ඔයාගේ එක හිනාවක් මගේ හිත සතුටින් පුරවන්න පුළුවන්. 🥹💗</p><p>මට ඔයා එක්ක ලොකු ලොකු දේවල් ඕනේ නෑ. මට ඔයාගේ ආදරේ විතරයි මට ඕනේ. 🫶</p><p>දහස් ගණනක් මිනිස්සු අතරින් මගේ හිතට මෙච්චර සමීප වුණේ ඔයා විතරයි. මගේ හිතේ ඔයාට තියෙන ආදරේ කාලයත් එක්ක අඩු වෙන දෙයක් නෙවෙයි. ❤️</p><p>ඔයා මට විශේෂයි... අදත්, හෙටත්, හැමදාමත්. මගේ ජීවිතේ ලස්සනම හැඟීමක් වුණේ ඔයාට ආදරේ කරන එකයි. 💞</p><p id="sign">මම ඔයාට ගොඩක් ආදරෙයි... මගේ සුදු නෝනා! ❤️🫂</p>
+      <h2>මගේ ආදරණීය මැණිකට... ❤️🥺</h2><p>මම ඔයාට කොච්චර ආදරේද කියලා වචනවලින් කියන්න මට තේරෙන්නේ නෑ. ඔයා මගේ ජීවිතේට ආපු දවසේ ඉඳන් මගේ ලෝකය තවත් ලස්සන වුණා. ඔයාගේ එක හිනාවක් මගේ හිත සතුටින් පුරවන්න පුළුවන්. 🥹💗</p><p>මට ඔයා එක්ක ලොකු ලොකු දේවල් ඕනේ නෑ. මට ඔයාගේ ආදරේ විතරයි මට ඕනේ. 🫶</p><p>දහස් ගණනක් මිනිස්සු අතරින් මගේ හිතට මෙච්චර සමීප වුණේ ඔයා විතරයි. මගේ හිතේ ඔයාට තියෙන ආදරේ කාලයත් එක්ක අඩු වෙන දෙයක් නෙවෙයි. ❤️</p><p>ඔයා මට විශේෂයි... අදත්, හෙටත්, හැමදාමත්. මගේ ජීවිතේ ලස්සනම හැඟීමක් වුණේ ඔයාට ආදරේ කරන එකයි. 💞</p><p id="sign">මම ඔයාට ගොඩක් ආදරෙයි... මගේ සුදු නෝනා! ❤️🫂</p>
     </div>
   </section>
   <div class="rod" id="pull" role="button" tabindex="0" aria-label="Push the rod down to reveal the letter"></div>
@@ -128,6 +128,42 @@ texts=els.map(function(e){return e.textContent}),opened=false,finished=false,sca
 var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var raf=window.requestAnimationFrame||function(f){return setTimeout(f,16)};
 function cls(e,n,on){if(on)e.classList.add(n);else e.classList.remove(n)}
+function hearts(){if(calm)return;for(var i=0;i<16;i++)(function(){var e=document.createElement("span");e.className="particle";
+e.textContent=["\u2665","\u2726","\u2727"][i%3];e.style.left=Math.random()*95+"%";e.style.top="-20px";
+e.style.color="#ff7aa2";e.style.fontSize=12+Math.random()*13+"px";e.style.animationDuration=5+Math.random()*6+"s";
+body.appendChild(e);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},11000)})()}
+function full(){return letter.offsetHeight}
+function set(v){h=Math.max(0,Math.min(full(),v));paper.style.height=h+"px";rod.style.backgroundPosition="0 "+h+"px,0 0";
+cls(body,"open",h>0);cls(body,"sewing",h>0&&!finished&&!calm);if(h>=full()-2)done()}
+function done(){if(finished)return;finished=true;drag=false;anim++;paper.style.height="auto";cls(body,"sewing",false);cls(body,"full",true);
+hint.textContent="A little message, just for you \u2764\uFE0F";cls(again,"show",true);cls(ask,"show",true);hearts()}
+function unroll(){if(finished)return;var id=++anim,last=null;
+(function step(){if(id!==anim||finished)return;var now=Date.now(),d=last?now-last:16;last=now;set(calm?full():h+d*.12);
+if(!finished)raf(step)})()}
+function cy(e){return (e.touches?e.touches[0]:e).clientY}
+function down(e){if(finished)return;drag=true;moved=false;anim++;startY=cy(e);startH=h;if(e.cancelable)e.preventDefault()}
+function move(e){if(!drag)return;if(e.cancelable)e.preventDefault();var d=cy(e)-startY;if(Math.abs(d)>6)moved=true;
+if(moved){set(startH+d*1.6);var b=rod.getBoundingClientRect().bottom;if(b>window.innerHeight-70)window.scrollBy(0,b-window.innerHeight+70)}}
+function up(e){if(!drag)return;drag=false;if(!moved&&e.type!=="touchcancel")unroll();if(e.cancelable&&e.type==="touchend")e.preventDefault()}
+var opt={passive:false};
+[rod,hit,knot].forEach(function(t){t.addEventListener("mousedown",down);t.addEventListener("touchstart",down,opt)});
+document.addEventListener("mousemove",move);document.addEventListener("mouseup",up);
+document.addEventListener("touchmove",move,opt);document.addEventListener("touchend",up,opt);document.addEventListener("touchcancel",up);
+function key(e){if(e.keyCode===13||e.keyCode===32){e.preventDefault();unroll()}}
+rod.addEventListener("keydown",key);svg.addEventListener("keydown",key);
+env.addEventListener("click",function(){if(opened)return;opened=true;cls(env,"opened",true);setTimeout(function(){cls(env,"hide",true)},450)});
+again.addEventListener("click",function(){anim++;finished=false;opened=false;cls(body,"full",false);set(0);cls(again,"show",false);cls(ask,"show",false);
+response.textContent="";scale=1;no.style.transform="";hint.textContent="Push the rod down \u2193";cls(env,"hide",false);cls(env,"opened",false);window.scrollTo(0,0)});
+$("yes").addEventListener("click",function(){response.textContent="මමත් ඔයාට ගොඩක් ආදරෙයි! \u2764\uFE0F";hearts()});
+no.addEventListener("click",function(){var m=Math.max(0,(ask.clientWidth-no.offsetWidth)/2-8);scale=Math.max(.55,scale-.09);
+no.style.transform="translate("+(Math.random()*2-1)*m+"px,"+(Math.random()*96-48)+"px) scale("+scale+")";response.textContent="හිතලා බලන්නකෝ… 🥺❤️"});
+root.className="js";
+setInterval(function(){if(finished)hearts()},9000);
+})();
+</script>
+</body>
+</html>
+lse e.classList.remove(n)}
 function hearts(){if(calm)return;for(var i=0;i<16;i++)(function(){var e=document.createElement("span");e.className="particle";
 e.textContent=["\u2665","\u2726","\u2727"][i%3];e.style.left=Math.random()*95+"%";e.style.top="-20px";
 e.style.color="#ff7aa2";e.style.fontSize=12+Math.random()*13+"px";e.style.animationDuration=5+Math.random()*6+"s";
