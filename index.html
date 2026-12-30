@@ -13,13 +13,13 @@
 :root{--bg:#22040d;--paper:#f6e8d6;--ink:#4a3338;--pink:#d81e5b;--title:#f7b2ad;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;padding:calc(12px + var(--safe-t)) 12px calc(24px + var(--safe-b));background:radial-gradient(circle at 50% 30%,#4a0b1d,var(--bg) 70%);color:var(--paper);font:500 clamp(17px,4vw,20px)/1.5 "Cormorant Garamond",Georgia,serif;display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;padding:16px 12px 32px;padding:calc(12px + var(--safe-t)) 12px calc(24px + var(--safe-b));background:radial-gradient(circle at 50% 30%,#4a0b1d,var(--bg) 70%);color:var(--paper);font:500 clamp(17px,4vw,20px)/1.5 "Cormorant Garamond",Georgia,serif;display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent}
 h1{font:400 clamp(42px,11vw,58px)/1.15 "Pinyon Script",cursive;color:var(--title);margin:8px 0 0;text-align:center;text-shadow:0 0 14px #ff5c8a66}
 #hint{font-style:italic;font-size:clamp(18px,4vw,22px);margin:5px 8px 0;text-align:center;animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(5px)}}
-#wrap{width:min(92vw,430px);margin-top:14px;position:relative;z-index:2;padding-bottom:12px}
+#wrap{width:92%;max-width:430px;margin-top:14px;position:relative;z-index:2;padding-bottom:12px}
 .rod{height:19px;border-radius:11px;background:linear-gradient(#fff3d8,#e2c49a 55%,#a98760);box-shadow:0 6px 14px #0008,inset 0 1px 0 #fff8}
-#paper{height:0;overflow:hidden;margin:0 8px;background:var(--paper);color:var(--ink);border-radius:2px;transition:height 1.25s cubic-bezier(.4,0,.2,1);box-shadow:0 10px 25px #0005}
+#paper{height:0;overflow:hidden;margin:0 8px;background:var(--paper);color:var(--ink);border-radius:2px;transition:height .35s cubic-bezier(.4,0,.2,1);box-shadow:0 10px 25px #0005;will-change:height}
 #letter{font-family:"Noto Serif Sinhala",serif;font-size:clamp(14px,3.8vw,16px);line-height:1.9;text-align:center;padding:18px 13px 24px;overflow-wrap:anywhere}
 #letter h2{font-size:clamp(17px,4.4vw,20px);line-height:1.7;color:var(--pink);margin:0 0 12px;font-weight:600}
 #letter p{margin:12px 0;white-space:pre-line}
@@ -40,36 +40,62 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #ask.show{display:block;animation:rise .7s both}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 #ask p{margin:8px 0 12px}
-#ask button{margin:5px;padding:9px 22px;border-radius:28px;border:1px solid var(--title);color:var(--title);font-family:inherit}
+#ask button{margin:5px;padding:9px 22px;border-radius:28px;border:1px solid var(--title);color:var(--title);font-family:inherit;transition:transform .22s ease;touch-action:manipulation}
+#no{transform-origin:center;will-change:transform}
 #yes{background:var(--pink)!important;color:white!important;border-color:var(--pink)!important}
 #response{min-height:30px;color:var(--title);font-size:16px}
-#envelope{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#4a0b1d,var(--bg) 70%);border:0;width:100%;height:100%;transition:opacity .7s,visibility .7s}
+#envelope{position:fixed;top:0;left:0;right:0;bottom:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#4a0b1d,var(--bg) 70%);border:0;width:100%;height:100%;transition:opacity .7s,visibility .7s}
 #envelope.hide{opacity:0;visibility:hidden;pointer-events:none}
-.env{position:relative;width:min(76vw,270px);aspect-ratio:260/170;background:var(--paper);border-radius:6px;box-shadow:0 18px 40px #0007;animation:float 3s ease-in-out infinite}
+.env{position:relative;width:270px;max-width:76vw;height:176px;background:var(--paper);border-radius:6px;box-shadow:0 18px 40px #0007;animation:float 3s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
-.env:before{content:"";position:absolute;inset:0 0 auto;height:60%;background:linear-gradient(#f0d9bd,#e3c4a0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
-.env:after{content:"❤";position:absolute;inset:39% 0 auto;text-align:center;color:var(--pink);font-size:45px;animation:beat 1.2s infinite}
+.env:before{content:"";position:absolute;top:0;left:0;right:0;height:60%;background:linear-gradient(#f0d9bd,#e3c4a0);-webkit-clip-path:polygon(0 0,100% 0,50% 100%);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+.env:after{content:"❤";position:absolute;top:39%;left:0;right:0;text-align:center;color:var(--pink);font-size:45px;animation:beat 1.2s infinite}
 #envelope.opened .env:before{transform:rotateX(178deg)}
 #envelope.opened .env:after{opacity:0}
 #envelope span{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--title);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.45}}
 .particle{position:fixed;z-index:5;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{0%{transform:translateY(-30px) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(110vh) translateX(var(--drift)) rotate(500deg);opacity:0}}
+#paper{position:relative;height:auto}
+.js #paper{height:0}
+html:not(.js) #envelope,html:not(.js) #stage,html:not(.js) #hint,html:not(.js) .stitch,html:not(.js) #needle{display:none}
+.stitch{position:absolute;pointer-events:none}
+.stitch.l,.stitch.r{top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(var(--pink) 0,var(--pink) 9px,transparent 9px,transparent 16px);animation:sew 1.2s linear infinite}
+.stitch.l{left:6px}.stitch.r{right:6px}
+.stitch.t{top:7px;left:14px;width:0;border-top:2px dashed var(--pink)}
+.open .stitch.t{width:calc(100% - 28px);transition:width 3s ease .6s}
+@keyframes sew{to{background-position:0 16px}}
+#needle{display:none;position:absolute;left:5px;bottom:4px;width:3px;height:34px;border-radius:3px;background:#8d8790;transform-origin:bottom;animation:push .7s ease-in-out infinite}
+#needle:before{content:"";position:absolute;top:3px;left:1px;width:14px;height:2px;background:var(--pink)}
+.sewing #needle{display:block}
+@keyframes push{0%,100%{transform:translate(0,0) rotate(35deg)}50%{transform:translate(9px,-12px) rotate(35deg)}}
+#thread{stroke-dasharray:600;animation:draw 2s ease both}
+@keyframes draw{from{stroke-dashoffset:600}}
+#knot{animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+.js #paper{transition:none}
+.js #pull{position:relative;z-index:3;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;height:30px;border-radius:16px;background-image:repeating-linear-gradient(transparent 0,transparent 7px,#8a5a3455 8px,transparent 10px),linear-gradient(#fff3d8,#e2c49a 55%,#a98760)}
+.js #pull:after{content:"";position:absolute;top:-14px;bottom:-14px;left:0;right:0}
+.open #stage{height:230px}.open #stage svg{opacity:1;pointer-events:auto}
+.open.full #stage{height:0}.open.full #stage svg{opacity:0;pointer-events:none}
+.open .stitch.t{transition:width 1.5s ease}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <h1>For You ❤️</h1>
-<p id="hint">Pull the red thread</p>
+<p id="hint">Push the rod down ↓</p>
 
 <main id="wrap">
   <div class="rod"></div>
   <section id="paper" aria-live="polite">
+    <i class="stitch l"></i><i class="stitch r"></i><i class="stitch t"></i><i id="needle"></i>
     <div id="letter">
-      <h2></h2><p></p><p></p><p></p><p id="sign"></p>
+      <h2>මගේ ආදරණීය මැණිකට. ❤️🥺</h2><p>මම ඔයාට කොච්චර ආදරේද කියලා වචනවලින් කියන්න මට තේරෙන්නේ නෑ. ඔයා මගේ ජීවිතේට ආපු දවසේ ඉඳන් මගේ ලෝකය තවත් ලස්සන වුණා. ඔයාගේ එක හිනාවක් මගේ හිත සතුටින් පුරවන්න පුළුවන්. 🥹💗</p><p>මට ඔයා එක්ක ලොකු ලොකු දේවල් ඕනේ නෑ. මට ඔයාගේ ආදරේ විතරයි මට ඕනේ. 🫶</p><p>දහස් ගණනක් මිනිස්සු අතරින් මගේ හිතට මෙච්චර සමීප වුණේ ඔයා විතරයි. මගේ හිතේ ඔයාට තියෙන ආදරේ කාලයත් එක්ක අඩු වෙන දෙයක් නෙවෙයි. ❤️</p><p>ඔයා මට විශේෂයි... අදත්, හෙටත්, හැමදාමත්. මගේ ජීවිතේ ලස්සනම හැඟීමක් වුණේ ඔයාට ආදරේ කරන එකයි. 💞</p><p id="sign">මම ඔයාට ගොඩක් ආදරෙයි... මගේ සුදු නෝනා! ❤️🫂</p>
     </div>
   </section>
-  <div class="rod"></div>
+  <div class="rod" id="pull" role="button" tabindex="0" aria-label="Push the rod down to reveal the letter"></div>
+  
   <div id="stage">
     <svg viewBox="0 0 400 290" role="button" tabindex="0" aria-label="Tap or pull the red thread to open the letter">
       <path id="thread" d="M200 60 C190 110 190 130 250 185"/>
@@ -92,90 +118,52 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </button>
 
 <script>
-(() => {
-  "use strict";
-  const $ = id => document.getElementById(id);
-  const parts = [
-    {tag:"h2", text:"මගේ ප්‍රියතම පණ වෙත,"},
-    {tag:"p", text:"ඔයා දන්නවද, මේ මුළු ලෝකෙම මට වටිනම කෙනා ඔයා..\nජීවිතේ කොච්චර ප්‍රශ්න ආවත්,\nඔයා වෙනස් වෙන්නේ නැතුව මගේ අත අල්ලගෙන ඉන්නවා..\nමං වෙනුවෙන් ඔයා දරාගන්න හැම දේම මට තේරෙනවා.."},
-    {tag:"p", text:"ඔයා දෙන මේ ආදරේට\nආපහු දෙන්න මට තියෙන ලොකුම දේ මගේ ආදරේමයි..\nමං ගැන තියෙන විශ්වාසය කවදාවත් අතාරින්න එපා.\nඅපි දෙන්නා හිතේ හැටියට සතුටින් ඉන්න දවස එනකන් විතරක් නෙවෙයි,\nජීවිතේ අන්තිම හුස්ම වෙනකන්ම\nඔයාව මගේ පණ වගේ ආදරෙන් පරිස්සම් කරනවා..\nඒක මගේ පොරොන්දුවක්,\nමං ඒක ඉෂ්ට කරනවාමයි.."},
-    {tag:"p", text:"මගේ හැම දේකදිම ළඟින් ඉන්න ඔයාට,\nමං හිතාගන්න බැරි තරම් ආදරෙයි...!"},
-    {tag:"p", text:"🥺❤️"}
-  ];
-  const paper=$("paper"), letter=$("letter"), envelope=$("envelope"), hint=$("hint");
-  const stage=$("stage"), thread=$("thread"), hit=$("hit"), knot=$("knot");
-  const again=$("again"), ask=$("ask"), response=$("response");
-  let opened=false, busy=false, pointerDown=false, startY=0, runId=0;
-  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-  function graphemes(s){
-    if(window.Intl && Intl.Segmenter){
-      return Array.from(new Intl.Segmenter("si",{granularity:"grapheme"}).segment(s),x=>x.segment);
-    }
-    return Array.from(s);
-  }
-  function makeParticles(){
-    if(reduce)return;
-    for(let i=0;i<18;i++){
-      const el=document.createElement("span");
-      el.className="particle";
-      el.textContent=["♥","✦","✧","🌸"][Math.floor(Math.random()*4)];
-      el.style.left=Math.random()*100+"vw";
-      el.style.top=(-10-Math.random()*30)+"px";
-      el.style.fontSize=(12+Math.random()*13)+"px";
-      el.style.animationDuration=(5+Math.random()*6)+"s";
-      el.style.setProperty("--drift",(Math.random()*100-50)+"px");
-      document.body.appendChild(el);
-      setTimeout(()=>el.remove(),12000);
-    }
-  }
-  async function typeText(el,text,id){
-    el.classList.add("typing");
-    const chars=graphemes(text);
-    for(let i=0;i<chars.length;i++){
-      if(id!==runId)return;
-      el.textContent+=chars[i];
-      if(!reduce) await wait(22);
-    }
-    el.classList.remove("typing");
-  }
-  async function openLetter(){
-    if(opened||busy)return;
-    opened=true;busy=true;runId++;
-    const id=runId;
-    $("envelope").classList.add("opened");
-    await wait(450);
-    envelope.classList.add("hide");
-    document.body.classList.add("open");
-    hint.textContent="Your letter is opening…";
-    const els=Array.from(letter.children);
-    els.forEach(el=>el.textContent="");
-    const totalHeight=Math.min(letter.scrollHeight+30,2600);
-    paper.style.height=totalHeight+"px";
-    await wait(900);
-    for(let i=0;i<parts.length;i++){
-      if(id!==runId)return;
-      await typeText(els[i],parts[i].text,id);
-      await wait(180);
-    }
-    letter.classList.add("done");
-    hint.textContent="A little message, just for you ❤️";
-    again.classList.add("show");
-    ask.classList.add("show");
-    busy=false;
-    makeParticles();
-  }
-  function reset(){
-    runId++;opened=false;busy=false;
-    document.body.classList.remove("open");
-    paper.style.height="0px";
-    letter.classList.remove("done");
-    Array.from(letter.children).forEach(el=>{el.textContent="";el.classList.remove("typing")});
-    again.classList.remove("show");ask.classList.remove("show");
-    response.textContent="";
-    hint.textContent="Pull the red thread";
-    envelope.classList.remove("hide","opened");
-    knot.setAttribute("cx","250");knot.setAttribute("cy","185");
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+var root=document.documentElement,body=document.body,paper=$("paper"),letter=$("letter"),env=$("envelope"),hint=$("hint"),
+hit=$("hit"),knot=$("knot"),rod=$("pull"),again=$("again"),ask=$("ask"),response=$("response"),no=$("no"),
+svg=$("stage").getElementsByTagName("svg")[0],els=[].slice.call(letter.children),
+texts=els.map(function(e){return e.textContent}),opened=false,finished=false,scale=1,drag=false,moved=false,startY=0,startH=0,h=0,anim=0;
+var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var raf=window.requestAnimationFrame||function(f){return setTimeout(f,16)};
+function cls(e,n,on){if(on)e.classList.add(n);else e.classList.remove(n)}
+function hearts(){if(calm)return;for(var i=0;i<16;i++)(function(){var e=document.createElement("span");e.className="particle";
+e.textContent=["\u2665","\u2726","\u2727"][i%3];e.style.left=Math.random()*95+"%";e.style.top="-20px";
+e.style.color="#ff7aa2";e.style.fontSize=12+Math.random()*13+"px";e.style.animationDuration=5+Math.random()*6+"s";
+body.appendChild(e);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},11000)})()}
+function full(){return letter.offsetHeight}
+function set(v){h=Math.max(0,Math.min(full(),v));paper.style.height=h+"px";rod.style.backgroundPosition="0 "+h+"px,0 0";
+cls(body,"open",h>0);cls(body,"sewing",h>0&&!finished&&!calm);if(h>=full()-2)done()}
+function done(){if(finished)return;finished=true;drag=false;anim++;paper.style.height="auto";cls(body,"sewing",false);cls(body,"full",true);
+hint.textContent="A little message, just for you \u2764\uFE0F";cls(again,"show",true);cls(ask,"show",true);hearts()}
+function unroll(){if(finished)return;var id=++anim,last=null;
+(function step(){if(id!==anim||finished)return;var now=Date.now(),d=last?now-last:16;last=now;set(calm?full():h+d*.12);
+if(!finished)raf(step)})()}
+function cy(e){return (e.touches?e.touches[0]:e).clientY}
+function down(e){if(finished)return;drag=true;moved=false;anim++;startY=cy(e);startH=h;if(e.cancelable)e.preventDefault()}
+function move(e){if(!drag)return;if(e.cancelable)e.preventDefault();var d=cy(e)-startY;if(Math.abs(d)>6)moved=true;
+if(moved){set(startH+d*1.6);var b=rod.getBoundingClientRect().bottom;if(b>window.innerHeight-70)window.scrollBy(0,b-window.innerHeight+70)}}
+function up(e){if(!drag)return;drag=false;if(!moved&&e.type!=="touchcancel")unroll();if(e.cancelable&&e.type==="touchend")e.preventDefault()}
+var opt={passive:false};
+[rod,hit,knot].forEach(function(t){t.addEventListener("mousedown",down);t.addEventListener("touchstart",down,opt)});
+document.addEventListener("mousemove",move);document.addEventListener("mouseup",up);
+document.addEventListener("touchmove",move,opt);document.addEventListener("touchend",up,opt);document.addEventListener("touchcancel",up);
+function key(e){if(e.keyCode===13||e.keyCode===32){e.preventDefault();unroll()}}
+rod.addEventListener("keydown",key);svg.addEventListener("keydown",key);
+env.addEventListener("click",function(){if(opened)return;opened=true;cls(env,"opened",true);setTimeout(function(){cls(env,"hide",true)},450)});
+again.addEventListener("click",function(){anim++;finished=false;opened=false;cls(body,"full",false);set(0);cls(again,"show",false);cls(ask,"show",false);
+response.textContent="";scale=1;no.style.transform="";hint.textContent="Push the rod down \u2193";cls(env,"hide",false);cls(env,"opened",false);window.scrollTo(0,0)});
+$("yes").addEventListener("click",function(){response.textContent="මමත් ඔයාට ගොඩක් ආදරෙයි! \u2764\uFE0F";hearts()});
+no.addEventListener("click",function(){var m=Math.max(0,(ask.clientWidth-no.offsetWidth)/2-8);scale=Math.max(.55,scale-.09);
+no.style.transform="translate("+(Math.random()*2-1)*m+"px,"+(Math.random()*96-48)+"px) scale("+scale+")";response.textContent="🥺❤️";
+root.className="js";
+setInterval(function(){if(finished)hearts()},9000);
+})();
+</script>
+</body>
+</html>
+ot.setAttribute("cx","250");knot.setAttribute("cy","185");
     thread.setAttribute("d","M200 60 C190 110 190 130 250 185");
     hit.setAttribute("d","M200 60 C190 110 190 130 250 185");
   }
