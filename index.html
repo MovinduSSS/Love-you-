@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Love Letter</title>
+<meta name="claude:search" content="An animated love letter. Pull the red thread to unroll a paper scroll and watch the letter write itself. Dark wine background, cream paper, made for phones.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Pinyon+Script&family=Noto+Serif+Sinhala:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#22040d;--paper:#f6e8d6;--ink:#4a3338;--thread:#d81e5b;--title:#f7b2ad;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 35%,#4a0b1d,var(--bg) 70%);color:var(--paper);font:500 1.15rem/1.45 "Cormorant Garamond",Georgia,serif;display:flex;flex-direction:column;align-items:center}
+h1{font:600 2rem system-ui,sans-serif;color:var(--title);margin:28px 0 8px}
+#hint{font-style:italic;font-size:1.4rem;margin:8px;transition:opacity .5s}
+#wrap{width:min(92vw,420px);margin-top:12px;padding-bottom:40px}
+.rod{height:22px;border-radius:12px;background:linear-gradient(#fff3d8,#d9b98a 60%,#9c7a52);box-shadow:0 6px 14px #0008}
+#paper{height:0;overflow:hidden;margin:0 10px;background:var(--paper);color:var(--ink);transition:height 1.4s cubic-bezier(.4,0,.2,1)}
+#letter{padding:18px 22px 24px}
+h2{font:400 2.4rem "Pinyon Script",cursive;color:var(--thread);margin:0;min-height:3rem}
+p{margin:.7em 0;min-height:1em}
+#letter{font:400 .95rem/1.9 "Noto Serif Sinhala",serif;text-align:center;padding:18px 12px 24px}#letter h2{font:600 1.25rem/1.6 "Noto Serif Sinhala",serif}#letter p{white-space:pre-line}#sign{font-size:1.6rem;color:var(--thread)}
+#stage{position:relative;height:0}
+svg{position:absolute;left:0;top:-70px;width:100%;height:320px;overflow:visible;touch-action:none;cursor:grab}
+path{fill:none;stroke:var(--thread);stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 4px #ff3d7a)}
+svg:focus-visible circle{stroke:#fff;stroke-width:2}
+.open svg{opacity:0;pointer-events:none;transition:opacity .4s}
+button{display:none;margin:20px auto;background:none;border:1px solid var(--title);color:var(--title);border-radius:30px;padding:10px 24px;font:inherit}
+#env{display:block;position:fixed;inset:0;margin:0;border:0;border-radius:0;z-index:5;background:var(--bg);transition:opacity .6s .8s}
+#env i{display:block;position:relative;width:260px;height:170px;margin:auto;background:var(--paper);border-radius:6px;perspective:600px}
+#env i::before{content:"";position:absolute;inset:0 0 auto;height:100px;background:#e9cfb0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}
+#env i::after{content:"❤";position:absolute;left:0;right:0;top:66px;color:var(--thread);font:normal 3rem/1 serif;animation:beat 1.2s infinite}
+#env span{display:block;margin-top:24px}
+#env.go{opacity:0;pointer-events:none}#env.go i::before{transform:rotateX(180deg)}#env.go i::after{opacity:0}
+@keyframes beat{50%{transform:scale(1.2)}}
+.fx{position:fixed;top:0;pointer-events:none;z-index:4;animation:fly linear forwards}
+@keyframes fly{from{transform:translateY(var(--a)) rotate(0)}to{transform:translateY(var(--b)) translateX(40px) rotate(var(--r))}}
+#ask{display:none;text-align:center;font-size:1.3rem}#ask button{display:inline-block;margin:6px 10px;transition:transform .25s}#ask #yes{background:var(--thread);color:#fff}
+</style></head><body>
+<h1>For You</h1><p id="hint">Pull the thread</p>
+<div id="wrap">
+<div id="paper"><div id="letter"><h2></h2><p></p><p></p><p></p><p id="sign"></p></div></div>
+<div class="rod"></div>
+<div id="stage"><svg viewBox="0 0 400 320" role="button" tabindex="0" aria-label="Pull the thread to open the letter">
+<path id="t"/><path d="M182 58q18-16 34 0t-30 14q-14-10 14-14t22 16"/>
+<circle id="k" r="11" fill="#d81e5b"/></svg></div>
+<button>Read it again</button><div id="ask"><p id="q">ඔයා මට ආදරෙයිද? 🥺</p><button id="yes">ඔව් ❤️</button><button id="no">නෑ</button></div></div>
+<button id="env" aria-label="Open the envelope"><i></i><span>Tap to open</span></button>
+<script>
+const text=["මගේ ප්‍රියතම පුද්ගලයා වෙත,","ඔයා දන්නවද මට මේ ලෝකේ වටිනම කෙනා ඔයා..\nඅපේ ජීවිත වලට කොච්චර ප්‍රශ්න ආවත්,\nඔයා වෙනස් වෙන්නේ නැතුව මාත් එක්කම ඉන්නවා..\nමං වෙනුවෙන් ගොඩක් දේවල් දරා ගන්නවා..","ඔයා මට මේ දෙන ආදරේට,\nමට දෙන්න තියෙන්නෙත් ආදරේ විතරමයි..\nවෙනසක් නැතුව අන්තිම වෙනකන් ඔයාගේ විශ්වාසය තියා ගන්න,\nඅපි දෙන්නගේ ජීවිතේ සතුටින් ගෙවන්න පුලුවන් දවසක් එනකන්,\nඑතනින් එහාට ජීවිතේ අන්තිම වෙනකන්ම,\nඔයාව ආදරෙන් පරිස්සමින් මගේ පණ වගේ බලා ගන්න,\nමං ඔයාට පොරොන්දු වෙනවා;\nමං ඒ පොරොන්දු ඉෂ්ඨ කරනවා..","මගේ හැමදේකදිම මං එක්ක ඉන්න ඔයාට,\nමං  ඔයාට ගොඩක් ආදරෙයි...!","🥺❤️"];
+const svg=document.querySelector('svg'),t=document.getElementById('t'),k=document.getElementById('k'),wrap=document.getElementById('wrap'),paper=document.getElementById('paper'),hint=document.getElementById('hint'),btn=document.querySelector('button'),els=[...document.querySelectorAll('#letter>*')];
+let x=260,y=190,start=null,opened=false,run=0;
+function draw(){t.setAttribute('d',`M200 68C190 120 ${x-60} ${y-70} ${x} ${y}`);k.setAttribute('cx',x);k.setAttribute('cy',y)}
+function pt(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]}
+svg.onpointerdown=e=>{start=pt(e);svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{if(!start)return;[x,y]=pt(e);draw();if(Math.hypot(x-start[0],y-start[1])>70)open()};
+svg.onpointerup=e=>{if(start&&!opened)open();start=null};
+svg.onpointercancel=()=>start=null;
+svg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function open(){if(opened)return;opened=true;start=null;const id=++run;wrap.classList.add('open');hint.style.opacity=0;
+els.forEach((el,i)=>{el.textContent=text[i];el.style.visibility='hidden'});
+paper.style.height=paper.scrollHeight+'px';await wait(1400);
+for(let i=0;i<els.length;i++){const el=els[i];el.textContent='';el.style.visibility='';for(const {segment:c} of new Intl.Segmenter('si').segment(text[i])){if(id!==run)return;el.textContent+=c;await wait(35)}await wait(250)}
+paper.style.height='auto';btn.style.display='block';document.getElementById('ask').style.display='block'}
+btn.onclick=()=>{document.getElementById('ask').style.display='none';run++;opened=false;paper.style.height=paper.scrollHeight+'px';paper.offsetHeight;paper.style.height='0';wrap.classList.remove('open');hint.style.opacity=1;btn.style.display='none';x=260;y=190;draw()};
+/* reserve each line's height so the paper doesn't jump while typing */
+els.forEach((el,i)=>el.textContent=text[i]);draw();
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fx(ch,up){if(calm||document.hidden)return;const e=document.createElement('span');e.className='fx';e.textContent=ch;const s=4+Math.random()*4;e.style.cssText=`left:${Math.random()*92}vw;font-size:${12+Math.random()*18}px;animation-duration:${s}s;--a:${up?'105vh':'-10vh'};--b:${up?'-10vh':'105vh'};--r:${up?20:360}deg;color:#ff5c8a`;document.body.append(e);setTimeout(()=>e.remove(),s*1000)}
+setInterval(()=>{fx('♥',true);fx('🌹'===''?'':'❀',false)},700);
+$('env').onclick=()=>{$('env').classList.add('go');$('env').disabled=true};
+let dodges=0;
+$('no').onclick=()=>{dodges++;$('no').style.transform=`translate(${(dodges%2?1:-1)*(30+Math.random()*60)}px,${-Math.random()*60}px) scale(${Math.max(.5,1-dodges*.1)})`;$('yes').style.transform=`scale(${1+Math.min(dodges,5)*.1})`};
+$('yes').onclick=()=>{$('q').textContent='මමත් ඔයාට ගොඩක් ආදරෙයි ❤️';$('no').style.visibility='hidden';for(let i=0;i<40;i++)setTimeout(()=>fx('❤️',true),i*60)};
+</script></body></html>
